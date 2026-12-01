@@ -30,8 +30,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0
       '@dream-aim-deliver/e-class-cms-rest':
-        specifier: 3.6.0
-        version: 3.6.0(next@16.4.5(@babel/core@8.1.0)(@opentelemetry/api@1.10.0)(@playwright/test@1.64.1)(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
+        specifier: 3.6.1
+        version: 3.6.1(next@16.4.5(@babel/core@8.1.0)(@opentelemetry/api@1.10.0)(@playwright/test@1.64.1)(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
       '@mux/mux-player-react':
         specifier: 3.14.1
         version: 3.14.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -403,8 +403,8 @@ importers:
   packages/auth:
     dependencies:
       '@dream-aim-deliver/e-class-cms-rest':
-        specifier: 3.6.0
-        version: 3.6.0(next@16.4.5(@babel/core@8.1.0)(@opentelemetry/api@1.10.0)(@playwright/test@1.64.1)(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
+        specifier: 3.6.1
+        version: 3.6.1(next@16.4.5(@babel/core@8.1.0)(@opentelemetry/api@1.10.0)(@playwright/test@1.64.1)(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
       '@maany_shr/e-class-models':
         specifier: workspace:*
         version: link:../models
@@ -427,8 +427,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0
       '@dream-aim-deliver/e-class-cms-rest':
-        specifier: 3.6.0
-        version: 3.6.0(next@16.4.5(@babel/core@8.1.0)(@opentelemetry/api@1.10.0)(@playwright/test@1.64.1)(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
+        specifier: 3.6.1
+        version: 3.6.1(next@16.4.5(@babel/core@8.1.0)(@opentelemetry/api@1.10.0)(@playwright/test@1.64.1)(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -442,8 +442,8 @@ importers:
   packages/ui-kit:
     dependencies:
       '@dream-aim-deliver/e-class-cms-rest':
-        specifier: 3.6.0
-        version: 3.6.0(next@16.4.5(@babel/core@8.1.0)(@opentelemetry/api@1.10.0)(@playwright/test@1.64.1)(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
+        specifier: 3.6.1
+        version: 3.6.1(next@16.4.5(@babel/core@8.1.0)(@opentelemetry/api@1.10.0)(@playwright/test@1.64.1)(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
       '@maany_shr/e-class-models':
         specifier: workspace:*
         version: link:../models
@@ -1417,8 +1417,8 @@ packages:
   '@dream-aim-deliver/dad-data-platform-sdk-ts@2.0.0':
     resolution: {integrity: sha512-ztbKJItZ6iDPByUQlaYstH9zyfq6JR8bhXUYVz6JwJxbdUzW9ZPoyT4Z/WBon6Sxi+cDcPzuQo/7PSCxP1hVTQ==, tarball: https://npm.pkg.github.com/download/@dream-aim-deliver/dad-data-platform-sdk-ts/2.0.0/e9d530ab51f5b0843bf8dbff9affafed478f98bf}
 
-  '@dream-aim-deliver/e-class-cms-rest@3.6.0':
-    resolution: {integrity: sha512-mwFGasC9zHiK0PIZXFQ2KFeTDNVahrojkWs9Zn/eQTYYU6gEtKxpWPyjI7j3WLcel4odKWBryMlBrGvV9JulZw==, tarball: https://npm.pkg.github.com/download/@dream-aim-deliver/e-class-cms-rest/3.6.0/4bcbe8eae3e56f7ded74c2d4c81f0944c7f46bc9}
+  '@dream-aim-deliver/e-class-cms-rest@3.6.1':
+    resolution: {integrity: sha512-JhOmmlQ1Z3hBWb2MhP37otAcGB0+rTCQ72BxD8YZxwTxkmcY4ZmScA8nmc2BF9eU+zwbaiHz6Xc3qCkBnzoyag==, tarball: https://npm.pkg.github.com/download/@dream-aim-deliver/e-class-cms-rest/3.6.1/f9383831b4f202606f79019285220832abcc4677}
 
   '@eloqnt/config@0.1.1':
     resolution: {integrity: sha512-YRDigSaiJEzKDfzTth5kG+L/PKfB3mo8h7yNzpXExPfvQmcD05WoZT57PdhJE0jI+Vva6eb0OCU8hnHHgdME3g==}
@@ -11073,7 +11073,7 @@ snapshots:
       - encoding
       - supports-color
 
-  '@dream-aim-deliver/e-class-cms-rest@3.6.0(next@16.4.5(@babel/core@8.1.0)(@opentelemetry/api@1.10.0)(@playwright/test@1.64.1)(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)':
+  '@dream-aim-deliver/e-class-cms-rest@3.6.1(next@16.4.5(@babel/core@8.1.0)(@opentelemetry/api@1.10.0)(@playwright/test@1.64.1)(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)':
     dependencies:
       '@dream-aim-deliver/dad-cats': 1.0.0
       '@dream-aim-deliver/dad-data-platform-sdk-ts': 2.0.0
