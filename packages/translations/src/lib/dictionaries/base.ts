@@ -2563,6 +2563,10 @@ export const DictionarySchema = z.object({
       error: z.object({
         title: z.string(),
         description: z.string(),
+        accessDenied: z.object({
+          title: z.string(),
+          description: z.string(),
+        }),
       }),
     }),
     createCourse: z.object({

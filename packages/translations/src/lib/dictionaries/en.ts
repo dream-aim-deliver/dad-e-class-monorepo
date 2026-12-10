@@ -2454,6 +2454,10 @@ export const EN: TDictionary = {
       error: {
         title: 'Failed to Load Student',
         description: 'Unable to load student details. Please refresh the page or try again later.',
+        accessDenied: {
+          title: 'No access to this page',
+          description: 'This page is only available to coaches and admins. You are signed in as a student. If you are a coach, please sign in with your coach account.',
+        },
       },
     },
     createCourse: {
