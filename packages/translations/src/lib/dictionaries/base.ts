@@ -3858,6 +3858,7 @@ export const DictionarySchema = z.object({
         transactionNotFound: z.string(),
         coachDataFetchFailed: z.string(),
         coachDataMissing: z.string(),
+        customerDataMissing: z.string(),
         platformDataMissing: z.string(),
         generationFailedTitle: z.string(),
         generationFailed: z.string(),

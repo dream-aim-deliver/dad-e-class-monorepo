@@ -3792,6 +3792,7 @@ export const DE: TDictionary = {
         transactionNotFound: 'Transaktion nicht gefunden. Rechnung kann nicht erstellt werden.',
         coachDataFetchFailed: 'Fehler beim Laden der Coach-Daten. Bitte versuche es erneut.',
         coachDataMissing: 'Das Coach-Profil ist unvollständig. Vor- und Nachname sind erforderlich, um eine Rechnung zu erstellen.',
+        customerDataMissing: 'Das Kundenprofil ist unvollständig. Vor- und Nachname sind erforderlich, um eine Rechnung zu erstellen.',
         platformDataMissing: 'Die Unternehmensinformationen der Plattform sind unvollständig. Bitte aktualisiere die Plattform-Einstellungen mit Firmenname, Adresse und UID.',
         generationFailedTitle: 'Rechnungserstellung fehlgeschlagen',
         generationFailed: 'Fehler beim Erstellen der Rechnung',
