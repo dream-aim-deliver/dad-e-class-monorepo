@@ -60,6 +60,7 @@ export interface TransactionRow {
     user: { name: string; surname: string; id: number; username: string; avatarUrl?: string | null };
     content: TransactionContent;
     tags?: { id: string | number; name: string }[];
+    coupon?: { name: string } | null;
 }
 
 export interface TransactionsGridProps extends isLocalAware {
@@ -308,6 +309,14 @@ export const TransactionsGrid = (props: TransactionsGridProps) => {
             flex: 2,
             minWidth: 220,
             cellRenderer: (params: any) => <DetailsCellRenderer {...params} locale={props.locale} />
+        },
+        {
+            field: 'coupon',
+            headerName: dictionary.couponColumn,
+            sortable: true,
+            flex: 1,
+            minWidth: 150,
+            valueGetter: (params: any) => params.data?.coupon?.name ?? '-',
         },
         {
             field: 'tags',
