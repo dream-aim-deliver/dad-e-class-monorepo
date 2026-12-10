@@ -1786,6 +1786,7 @@ export const DE: TDictionary = {
       updatedDateColumn: 'Aktualisiert am',
       detailsColumn: 'Details',
       tagsColumn: 'Tags',
+      couponColumn: 'Gutschein',
       actionsColumn: 'Aktionen',
       searchPlaceholder: 'Transaktionen suchen',
       exportCurrentView: 'Aktuelle Ansicht exportieren',

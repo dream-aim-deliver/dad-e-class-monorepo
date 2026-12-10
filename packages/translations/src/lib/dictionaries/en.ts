@@ -1784,6 +1784,7 @@ export const EN: TDictionary = {
       updatedDateColumn: 'Updated At',
       detailsColumn: 'Details',
       tagsColumn: 'Tags',
+      couponColumn: 'Coupon',
       actionsColumn: 'Actions',
       searchPlaceholder: 'Search transactions',
       exportCurrentView: 'Export current view',

@@ -1768,6 +1768,7 @@ export const DictionarySchema = z.object({
       updatedDateColumn: z.string(),
       detailsColumn: z.string(),
       tagsColumn: z.string(),
+      couponColumn: z.string(),
       actionsColumn: z.string(),
       searchPlaceholder: z.string(),
       exportCurrentView: z.string(),
