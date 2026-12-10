@@ -238,59 +238,57 @@ export default function Transactions(_props: TransactionsProps) {
       return;
     }
 
-    // Get coach data from the transaction's user field (user is the coach receiving payment)
-    const coachUserId = transaction.user?.id;
+    // Coach payments are invoiced to the coach, purchases to the buyer (transaction.user)
+    const isCoachPayment = transaction.content?.type === 'coachPayment';
+    let coachData: any = null;
 
-    if (!coachUserId) {
-      setErrorModal({
-        isOpen: true,
-        title: t('error.title'),
-        message: t('invoice.coachDataFetchFailed'),
-      });
-      return;
-    }
+    if (isCoachPayment) {
+      const coachUserId = transaction.user?.id;
 
-    // Handle different possible response structures from listPlatformCoaches
-    let coaches: any[] = [];
-    if (coachesQuery.data) {
-      // Try to extract coaches from the response
-      const responseData = coachesQuery.data as any;
-      if (responseData.coaches) {
-        coaches = responseData.coaches;
-      } else if (responseData.data?.coaches) {
-        coaches = responseData.data.coaches;
-      } else if (Array.isArray(responseData)) {
-        coaches = responseData;
+      if (!coachUserId) {
+        setErrorModal({
+          isOpen: true,
+          title: t('error.title'),
+          message: t('invoice.coachDataFetchFailed'),
+        });
+        return;
+      }
+
+      // Handle different possible response structures from listPlatformCoaches
+      let coaches: any[] = [];
+      if (coachesQuery.data) {
+        const responseData = coachesQuery.data as any;
+        if (responseData.coaches) {
+          coaches = responseData.coaches;
+        } else if (responseData.data?.coaches) {
+          coaches = responseData.data.coaches;
+        } else if (Array.isArray(responseData)) {
+          coaches = responseData;
+        }
+      }
+
+      coachData = coaches.find((c: any) => c.id === coachUserId || c.userId === coachUserId);
+
+      if (!coachData) {
+        console.error('Coach data not found. CoachUserId:', coachUserId, 'Available coaches:', coaches);
+        setErrorModal({
+          isOpen: true,
+          title: t('error.title'),
+          message: t('invoice.coachDataFetchFailed'),
+        });
+        return;
       }
     }
 
-    const coachData = coaches.find((c: any) => c.id === coachUserId || c.userId === coachUserId);
-
-    if (!coachData) {
-      console.error('Coach data not found. CoachUserId:', coachUserId, 'Available coaches:', coaches);
-      setErrorModal({
-        isOpen: true,
-        title: t('error.title'),
-        message: t('invoice.coachDataFetchFailed'),
-      });
-      return;
-    }
-
-    console.log('Found coach data:', coachData);
-    console.log('Transaction user data:', transaction.user);
-
-    // Validate that coach has filled in required profile fields
-    // Check both coachData.profile and transaction.user for name/surname
-    const profileName = coachData.profile?.name || transaction.user?.name;
-    const profileSurname = coachData.profile?.surname || transaction.user?.surname;
-    const profileEmail = coachData.profile?.email || transaction.user?.email;
+    const profileName = coachData?.profile?.name || transaction.user?.name;
+    const profileSurname = coachData?.profile?.surname || transaction.user?.surname;
 
     if (!profileName || !profileSurname) {
       console.error('Missing name/surname. CoachData:', coachData, 'Transaction.user:', transaction.user);
       setErrorModal({
         isOpen: true,
         title: t('error.title'),
-        message: t('invoice.coachDataMissing'),
+        message: t(isCoachPayment ? 'invoice.coachDataMissing' : 'invoice.customerDataMissing'),
       });
       return;
     }
@@ -303,16 +301,36 @@ export default function Transactions(_props: TransactionsProps) {
         id: transaction.id,
         createdAt: transaction.createdAt,
         currency: transaction.currency,
-        content: {
-          type: 'coachingOffers' as const,
-          unitPrice: 0,
-          items: (transaction.content?.items || []).map((item: any) => ({
-            title: item.description,
-            duration: item.duration || '0',
-            unitPrice: item.unitPrice,
-            quantity: item.quantity,
-          })),
-        },
+        content: isCoachPayment
+          ? {
+              type: 'coachingOffers' as const,
+              unitPrice: 0,
+              items: (transaction.content?.items || []).map((item: any) => ({
+                title: item.description,
+                duration: item.duration || '0',
+                unitPrice: item.unitPrice,
+                quantity: item.quantity,
+              })),
+            }
+          : {
+              type: transaction.content.type,
+              unitPrice: transaction.content.type === 'coachingOffers' ? 0 : transaction.content.unitPrice,
+              ...(transaction.content.type === 'course' && {
+                course: {
+                  title: transaction.content.course.title,
+                  id: transaction.content.course.id,
+                },
+              }),
+              ...(transaction.content.type === 'coachingOffers' && {
+                items: transaction.content.items,
+              }),
+              ...(transaction.content.type === 'package' && {
+                package: {
+                  title: transaction.content.package.title,
+                  id: transaction.content.package.id,
+                },
+              }),
+            },
       };
 
       // Generate PDF with coach as customer
@@ -329,9 +347,9 @@ export default function Transactions(_props: TransactionsProps) {
         customerData: {
           name: profileName,
           surname: profileSurname,
-          email: coachData.profile?.email || transaction.user?.email,
-          phone: coachData.profile?.phone || transaction.user?.phone,
-          companyDetails: coachData.profile?.companyDetails,
+          email: coachData?.profile?.email || transaction.user?.email,
+          phone: coachData?.profile?.phone || transaction.user?.phone,
+          companyDetails: coachData?.profile?.companyDetails,
         },
         locale: locale,
         translations: {

@@ -3790,6 +3790,7 @@ export const EN: TDictionary = {
         transactionNotFound: 'Transaction not found. Unable to generate invoice.',
         coachDataFetchFailed: 'Failed to fetch coach data. Please try again.',
         coachDataMissing: 'Coach profile is incomplete. Name and surname are required to generate an invoice.',
+        customerDataMissing: 'Customer profile is incomplete. Name and surname are required to generate an invoice.',
         platformDataMissing: 'Platform company information is incomplete. Please update the platform settings with company name, address, and UID.',
         generationFailedTitle: 'Invoice Generation Failed',
         generationFailed: 'Failed to generate invoice',
