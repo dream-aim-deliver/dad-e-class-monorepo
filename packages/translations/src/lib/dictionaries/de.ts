@@ -2456,6 +2456,10 @@ export const DE: TDictionary = {
       error: {
         title: 'Schüler konnte nicht geladen werden',
         description: 'Die Schülerdetails konnten nicht geladen werden. Bitte aktualisiere die Seite oder versuche es erneut.',
+        accessDenied: {
+          title: 'Kein Zugriff auf diese Seite',
+          description: 'Diese Seite ist nur für Coaches und Admins. Du bist als Studierende/r angemeldet. Wenn du Coach bist, melde dich mit deinem Coach-Konto an.',
+        },
       },
     },
     createCourse: {

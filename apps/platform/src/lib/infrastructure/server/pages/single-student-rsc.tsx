@@ -7,7 +7,8 @@ import { redirect } from 'next/navigation';
 import getSession from '../config/auth/get-session';
 import SingleStudent from '../../client/pages/student/single-student';
 import { HydrateClient, prefetch, trpc } from '../config/trpc/cms-server';
-import { TLocale } from '@maany_shr/e-class-translations';
+import { getDictionary, TLocale } from '@maany_shr/e-class-translations';
+import { DefaultError } from '@maany_shr/e-class-ui-kit';
 
 interface SingleStudentServerComponentProps {
     studentUsername: string;
@@ -34,8 +35,15 @@ export default async function SingleStudentServerComponent({
     const isCoachOrAdmin = roles && (roles.includes('coach') || roles.includes('admin'));
 
     if (!isCoachOrAdmin) {
-        // TODO: localize this error message
-        throw new Error('Access denied. Only coaches and admins can access student details.');
+        const accessDenied = getDictionary(locale).pages.student.error.accessDenied;
+        return (
+            <DefaultError
+                type="simple"
+                locale={locale}
+                title={accessDenied.title}
+                description={accessDenied.description}
+            />
+        );
     }
 
     // Streaming pattern: Fire prefetches without awaiting (TSK-PERF-007)
