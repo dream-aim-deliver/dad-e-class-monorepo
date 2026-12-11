@@ -546,6 +546,7 @@ export const EN: TDictionary = {
       you: 'You',
       createdBy: 'Created by',
       manage: 'Manage',
+      packageSource: 'Package: {packageTitle}',
     },
     joinGroup: {
       title: 'Join Group',
@@ -2361,6 +2362,15 @@ export const EN: TDictionary = {
         couponError: 'Failed to validate coupon code',
         crossCourseSuccess: 'You\'re now a coach for group {groupName} of course {courseTitle}',
         goToCourse: 'Go to course',
+        noteTemplate: {
+          editButton: 'Edit Group Note Template',
+          title: 'Group note template',
+          description: 'Applied to new groups of this course and to groups that have no students yet and whose notes have not been edited. Groups with students or edited notes are not changed.',
+          loadErrorTitle: 'Failed to load group note template',
+          loadErrorDescription: 'An error occurred while loading the group note template. Please try again.',
+          saveSuccess: 'Group note template saved successfully!',
+          saveError: 'Failed to save group note template. Please try again.',
+        },
         error: {
           title: 'Failed to load groups',
           description: 'An error occurred while loading course groups. Please try again.',
@@ -2917,6 +2927,15 @@ export const EN: TDictionary = {
       updating: 'Updating...',
       platformInfo: 'Platform: {platformSlug} | Content Language: {platformLocale}',
       success: 'Success',
+      groupNoteTemplate: {
+        editButton: 'Edit Package Group Note Template',
+        title: 'Package group note template',
+        description: 'Applied to new groups of this package and to its groups that have no students yet and whose notes have not been edited. Groups with students or edited notes are not changed.',
+        loadErrorTitle: 'Failed to load package group note template',
+        loadErrorDescription: 'An error occurred while loading the package group note template. Please try again.',
+        saveSuccess: 'Package group note template saved successfully!',
+        saveError: 'Failed to save package group note template. Please try again.',
+      },
       successMessages: {
         packageUpdated: 'Package updated successfully!',
       },
@@ -4093,6 +4112,44 @@ export const EN: TDictionary = {
       title: "{appName} - Learning Platform",
       description: "Access courses, coaching sessions, and professional development.",
       ogDescription: "Discover courses, connect with coaches, and advance your career.",
+    },
+    pages: {
+      home: {
+        title: "{appName} – Online Courses and Coaching for Your Career",
+        description: "Online courses and personal coaching for job applications, personal branding and visibility. Learn at your own pace, with coaches by your side.",
+      },
+      about: {
+        title: "About Us | {appName}",
+        description: "Who is behind {appName} and how our courses and coaching make you visible to employers, clients and customers.",
+      },
+      offers: {
+        title: "Courses and Offers | {appName}",
+        description: "All {appName} courses and packages at a glance: job applications, personal branding and self-marketing, online and with coaching.",
+      },
+      offerInformation: {
+        title: "How Our Offers Work | {appName}",
+        description: "How courses, packages and coaching work at {appName} and what to expect after you book.",
+      },
+      coaching: {
+        title: "Book a Coaching Session | {appName}",
+        description: "Book a personal coaching session online: for job applications, how you present yourself and your next career steps, with experienced coaches.",
+      },
+      rules: {
+        title: "Platform Rules | {appName}",
+        description: "The rules for working together on {appName}: how learners, coaches and course creators treat each other.",
+      },
+      impressum: {
+        title: "Legal Notice | {appName}",
+        description: "Legal notice of {appName}: provider, contact details and legal information about the learning platform.",
+      },
+      privacyPolicy: {
+        title: "Privacy Policy | {appName}",
+        description: "How {appName} handles your data: what we process, why, and which rights you have.",
+      },
+      termsOfUse: {
+        title: "Terms of Use | {appName}",
+        description: "The terms of use of {appName}: what applies to your account, courses, coaching and payments on the learning platform.",
+      },
     },
     cms: {
       title: "E-Class CMS - Content Management",

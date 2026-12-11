@@ -16,7 +16,8 @@
                 "name": "next"
             }
         ],
-        "types": ["jest", "node"]
+        "types": ["jest", "node"],
+        "ignoreDeprecations": "6.0"
     },
     "include": [
         "**/*.ts",
@@ -36,6 +37,7 @@
     "exclude": [
         "node_modules",
         "jest.config.ts",
+        "vitest.config.ts",
         "**/*.spec.ts",
         "**/*.test.ts"
     ],

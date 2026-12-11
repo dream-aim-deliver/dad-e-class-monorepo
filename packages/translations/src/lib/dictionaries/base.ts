@@ -544,6 +544,7 @@ export const DictionarySchema = z.object({
       you: z.string(),
       createdBy: z.string(),
       manage: z.string(),
+      packageSource: z.string(),
     }),
     joinGroup: z.object({
       title: z.string(),
@@ -2470,6 +2471,15 @@ export const DictionarySchema = z.object({
         couponError: z.string(),
         crossCourseSuccess: z.string(),
         goToCourse: z.string(),
+        noteTemplate: z.object({
+          editButton: z.string(),
+          title: z.string(),
+          description: z.string(),
+          loadErrorTitle: z.string(),
+          loadErrorDescription: z.string(),
+          saveSuccess: z.string(),
+          saveError: z.string(),
+        }),
         error: z.object({
           title: z.string(),
           description: z.string(),
@@ -2985,6 +2995,15 @@ export const DictionarySchema = z.object({
       updating: z.string(),
       platformInfo: z.string(),
       success: z.string(),
+      groupNoteTemplate: z.object({
+        editButton: z.string(),
+        title: z.string(),
+        description: z.string(),
+        loadErrorTitle: z.string(),
+        loadErrorDescription: z.string(),
+        saveSuccess: z.string(),
+        saveError: z.string(),
+      }),
       successMessages: z.object({
         packageUpdated: z.string(),
       }),
@@ -4201,6 +4220,17 @@ export const DictionarySchema = z.object({
       title: z.string(),
       description: z.string(),
       ogDescription: z.string(),
+    }),
+    pages: z.object({
+      home: z.object({ title: z.string(), description: z.string() }),
+      about: z.object({ title: z.string(), description: z.string() }),
+      offers: z.object({ title: z.string(), description: z.string() }),
+      offerInformation: z.object({ title: z.string(), description: z.string() }),
+      coaching: z.object({ title: z.string(), description: z.string() }),
+      rules: z.object({ title: z.string(), description: z.string() }),
+      impressum: z.object({ title: z.string(), description: z.string() }),
+      privacyPolicy: z.object({ title: z.string(), description: z.string() }),
+      termsOfUse: z.object({ title: z.string(), description: z.string() }),
     }),
     cms: z.object({
       title: z.string(),
