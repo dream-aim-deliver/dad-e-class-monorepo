@@ -1,11 +1,11 @@
-import { defineConfig, type UserConfigFnPromise } from 'vitest/config';
+import { defineConfig, type ViteUserConfigFnPromise } from 'vitest/config';
 import * as path from 'path';
 import { glob } from "glob";
 import { fileURLToPath } from "url";
 
 // Async config to avoid Node.js ESM race condition (ERR_INTERNAL_ASSERTION)
 // when Nx loads multiple vite configs in parallel during project graph construction
-const config: UserConfigFnPromise = async () => {
+const config: ViteUserConfigFnPromise = async () => {
   let dtsPlugin: any;
   let checkerPlugin: any;
   if (!process.env.CI) {
@@ -59,7 +59,7 @@ const config: UserConfigFnPromise = async () => {
         // Don't forget to update your package.json as well.
         formats: ['es'],
       },
-      rollupOptions: {
+      rolldownOptions: {
         // External packages that should not be bundled into your library.
         external: ['@maany_shr/e-class-models', '@dream-aim-deliver/e-class-cms-rest'],
         input: Object.fromEntries(

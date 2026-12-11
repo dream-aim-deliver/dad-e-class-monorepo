@@ -9,7 +9,7 @@ jobs:
 
   build-and-push:
     name: Build and Push Docker Images
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
       pull-requests: write
@@ -42,7 +42,7 @@ jobs:
       - name: Install Node
         uses: actions/setup-node@v4
         with:
-          node-version: 23
+          node-version: 24
           registry-url: https://registry.npmjs.org/
 
       - name: Install poetry
